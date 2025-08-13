@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:geolocator/geolocator.dart';
+import 'package:weatherapp/services/location.dart';
 
 class LoadingScreen extends StatefulWidget {
   @override
@@ -8,16 +8,15 @@ class LoadingScreen extends StatefulWidget {
 
 class _LoadingScreenState extends State<LoadingScreen> {
   void getCurrentLocation() async {
-    Position position = await Geolocator.getCurrentPosition(
-      // ignore: deprecated_member_use
-      desiredAccuracy: LocationAccuracy.low,
+    Location myNewLocation = Location();
+    await myNewLocation.getCurrentLocation();
+    print(
+      "Latitude: {$myNewLocation.latitude}, Longitude: {$myNewLocation.longitude}",
     );
-    print(position);
   }
 
   @override
   void initState() {
-    // TODO: implement initState
     super.initState();
     getCurrentLocation();
   }
