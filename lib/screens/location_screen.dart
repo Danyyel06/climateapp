@@ -1,12 +1,46 @@
 import 'package:flutter/material.dart';
 import 'package:weatherapp/utilities/constants.dart';
+import 'package:weatherapp/services/weather.dart';
 
 class LocationScreen extends StatefulWidget {
+  LocationScreen({this.weatherData});
+  final weatherData;
   @override
   _LocationScreenState createState() => _LocationScreenState();
 }
 
 class _LocationScreenState extends State<LocationScreen> {
+  WeatherModel everythingWeather = WeatherModel();
+  late int temperature;
+
+  late String location;
+  late String weatherIcon;
+  late String weatherMessage;
+  @override
+  void initState() {
+    // TODO: implement initState
+    super.initState();
+    updateUI(widget.weatherData);
+  }
+
+  void updateUI(dynamic weatherLocationData) {
+    setState(() {
+      if (weatherLocationData == null) {
+        temperature = 0;
+        weatherIcon = 'Error';
+        weatherMessage = 'Unable to get weather data';
+        location = '';
+        return;
+      }
+      double temp = weatherLocationData["current"]["temp_c"];
+      temperature = temp.toInt();
+      var condition = weatherLocationData["current"]["condition"]["text"];
+      weatherIcon = everythingWeather.getWeatherIcon(temperature);
+      weatherMessage = everythingWeather.getMessage(temperature);
+      location = weatherLocationData["location"]["name"];
+    });
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -31,7 +65,11 @@ class _LocationScreenState extends State<LocationScreen> {
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: <Widget>[
                   TextButton(
-                    onPressed: () {},
+                    onPressed: () async {
+                      var weatherData =
+                          await everythingWeather.getweatherData();
+                      updateUI(weatherData);
+                    },
                     child: Icon(Icons.near_me, size: 50.0),
                   ),
                   TextButton(
@@ -44,15 +82,15 @@ class _LocationScreenState extends State<LocationScreen> {
                 padding: EdgeInsets.only(left: 15.0),
                 child: Row(
                   children: <Widget>[
-                    Text('32°', style: kTempTextStyle),
-                    Text('☀️', style: kConditionTextStyle),
+                    Text('$temperature°', style: kTempTextStyle),
+                    Text(weatherIcon, style: kConditionTextStyle),
                   ],
                 ),
               ),
               Padding(
                 padding: EdgeInsets.only(right: 15.0),
                 child: Text(
-                  "It's 🍦 time in San Francisco!",
+                  '$weatherMessage in $location!',
                   textAlign: TextAlign.right,
                   style: kMessageTextStyle,
                 ),
