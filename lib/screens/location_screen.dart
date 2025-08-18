@@ -35,7 +35,7 @@ class _LocationScreenState extends State<LocationScreen> {
       }
       double temp = weatherLocationData["current"]["temp_c"];
       temperature = temp.toInt();
-      var condition = weatherLocationData["current"]["condition"]["text"];
+      // var condition = weatherLocationData["current"]["condition"]["text"];
       weatherIcon = everythingWeather.getWeatherIcon(temperature);
       weatherMessage = everythingWeather.getMessage(temperature);
       location = weatherLocationData["location"]["name"];
