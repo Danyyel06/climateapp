@@ -7,16 +7,12 @@ class CityScreen extends StatefulWidget {
 }
 
 class _CityScreenState extends State<CityScreen> {
+  late String userDefinedLocation;
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       body: Container(
-        decoration: BoxDecoration(
-          image: DecorationImage(
-            image: AssetImage('images/city_background.jpg'),
-            fit: BoxFit.cover,
-          ),
-        ),
+        decoration: BoxDecoration(color: Colors.black),
         constraints: BoxConstraints.expand(),
         child: SafeArea(
           child: Column(
@@ -24,13 +20,38 @@ class _CityScreenState extends State<CityScreen> {
               Align(
                 alignment: Alignment.topLeft,
                 child: TextButton(
-                  onPressed: () {},
-                  child: Icon(Icons.arrow_back_ios, size: 50.0),
+                  onPressed: () {
+                    Navigator.pop(context);
+                  },
+                  child: Icon(
+                    Icons.arrow_back_ios,
+                    size: 50.0,
+                    color: Colors.white,
+                  ),
                 ),
               ),
-              Container(padding: EdgeInsets.all(20.0), child: null),
+              Container(
+                padding: EdgeInsets.all(20.0),
+                child: TextField(
+                  style: TextStyle(color: Colors.black),
+                  onChanged: (value) {
+                    userDefinedLocation = value;
+                  },
+                  decoration: kInputFieldDecoration,
+                ),
+              ),
               TextButton(
-                onPressed: () {},
+                style: ButtonStyle(
+                  side: MaterialStateProperty.all(
+                    BorderSide(color: Colors.white, width: 2.0),
+                  ),
+                  padding: MaterialStateProperty.all(
+                    EdgeInsets.symmetric(horizontal: 20),
+                  ),
+                ),
+                onPressed: () {
+                  Navigator.pop(context, userDefinedLocation);
+                },
                 child: Text('Get Weather', style: kButtonTextStyle),
               ),
             ],

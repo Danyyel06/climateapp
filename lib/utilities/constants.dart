@@ -12,6 +12,22 @@ const kMessageTextStyle = TextStyle(
   color: Colors.white,
 );
 
-const kButtonTextStyle = TextStyle(fontSize: 30.0, fontFamily: 'Spartan MB');
+const kButtonTextStyle = TextStyle(
+  fontSize: 20.0,
+  fontFamily: 'Spartan MB',
+  color: Colors.white,
+);
 
 const kConditionTextStyle = TextStyle(fontSize: 100.0);
+
+const kInputFieldDecoration = InputDecoration(
+  filled: true,
+  fillColor: Colors.white,
+  icon: const Icon(Icons.location_city, color: Colors.white),
+  hintText: "Enter your Location",
+  hintStyle: const TextStyle(color: Colors.grey),
+  border: OutlineInputBorder(
+    borderRadius: BorderRadius.all(Radius.circular(10.0)),
+    borderSide: BorderSide.none,
+  ),
+);

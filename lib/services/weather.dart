@@ -2,6 +2,14 @@ import 'package:weatherapp/services/networking.dart';
 import 'package:weatherapp/services/location.dart';
 
 class WeatherModel {
+  Future<dynamic> getWeatherBasedOnLocation(String typedName) async {
+    NetworkHelper networkHelper = NetworkHelper(
+      "https://api.weatherapi.com/v1/current.json?key=e01c0486c8c34c0387d120352251408&q=$typedName",
+    );
+    var locationWeather = await networkHelper.getData();
+    return locationWeather;
+  }
+
   Future<dynamic> getweatherData() async {
     // Code to get my location
     Location myNewLocation = Location();

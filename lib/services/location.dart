@@ -38,6 +38,9 @@ class Location {
       // If successful, initialize the late variables.
       latitude = position.latitude;
       longitude = position.longitude;
+      print(position.latitude);
+      print(position.longitude);
+      print(position.accuracy);
     } catch (e) {
       // This catch block handles other exceptions like timeouts.
       print(e);
